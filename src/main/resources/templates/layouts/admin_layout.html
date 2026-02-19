@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:fragment="layout(content)">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sky Glass Delivery</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../static/css/styles.css" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+
+<div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+<div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+<main class="main-content">
+    <div th:replace="~{fragments/header :: header}"></div>
+    <div th:insert="${content}" class="content-wrapper"></div>
+    <div th:replace="~{fragments/footer :: footer}"></div>
+</main>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const toggleBtn = document.getElementById('sidebarToggle');
+        const sidebar = document.querySelector('.sidebar-container');
+        const overlay = document.getElementById('sidebarOverlay');
+
+        function toggleSidebar() {
+            sidebar.classList.toggle('active');
+            overlay.classList.toggle('active');
+        }
+
+        if(toggleBtn) {
+            toggleBtn.addEventListener('click', toggleSidebar);
+        }
+
+        if(overlay) {
+            overlay.addEventListener('click', toggleSidebar); // Close when clicking outside
+        }
+    });
+</script>
+</body>
+</html>

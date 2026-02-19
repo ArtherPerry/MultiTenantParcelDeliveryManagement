@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layouts/admin_layout :: layout(~{::content})}">
+
+<div th:fragment="content" class="glass" style="padding: 30px; flex: 1;">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 style="margin:0;">Township Management</h2>
+        <button type="button" class="btn btn-glass" data-bs-toggle="modal" data-bs-target="#addTownshipModal">
+            <i class="fas fa-plus"></i> Add Township
+        </button>
+    </div>
+
+    <div style="overflow-x: auto;">
+        <table class="glass-table">
+            <thead>
+            <tr>
+                <th>City</th>
+                <th>Township</th>
+                <th>Price</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="t : ${townships}">
+                <td th:text="${t.city}">Yangon</td>
+                <td style="font-weight: bold;" th:text="${t.name}">Sanchaung</td>
+                <td th:text="${t.baseDeliveryCharge} + ' MMK'">2000</td>
+                <td>
+                    <span th:if="${t.active}" class="badge bg-success bg-opacity-75">Active</span>
+                    <span th:unless="${t.active}" class="badge bg-danger bg-opacity-75">Inactive</span>
+                </td>
+                <td><button class="btn btn-sm btn-outline-light text-dark">Edit</button></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="modal fade" id="addTownshipModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content glass" style="border: 1px solid white;">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title">New Township</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form action="#" th:action="@{/townships}" th:object="${newTownship}" method="post">
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label>City</label>
+                            <select class="form-select bg-white bg-opacity-50 border-0" th:field="*{city}">
+                                <option value="Yangon">Yangon</option>
+                                <option value="Mandalay">Mandalay</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label>Name</label>
+                            <input type="text" class="form-control bg-white bg-opacity-50 border-0" th:field="*{name}" required>
+                        </div>
+                        <div class="mb-3">
+                            <label>Price</label>
+                            <input type="number" class="form-control bg-white bg-opacity-50 border-0" th:field="*{baseDeliveryCharge}" required>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-0">
+                        <button type="submit" class="btn btn-primary">Save</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</div>
+</html>

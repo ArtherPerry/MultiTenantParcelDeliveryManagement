@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<nav th:fragment="sidebar" class="sidebar-container glass">
+
+    <a href="/" class="logo" style="text-decoration: none;">
+        <div style="width: 40px; height: 40px; background: #fff; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 10px;">
+            <i class="fas fa-cube" style="color: var(--text-main); font-size: 1.2rem;"></i>
+        </div>
+        <span style="font-size: 1.2rem; font-weight: bold; color: var(--text-main);">Coffee&Code</span>
+    </a>
+
+    <div style="margin-top: 30px; margin-bottom: 10px; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; font-weight: bold; opacity: 0.6;">
+        Menu
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 5px;">
+        <a href="/dashboard" class="menu-item">
+            <i class="fas fa-chart-pie" style="width: 25px;"></i> <span>Dashboard</span>
+        </a>
+        <a href="/parcels/create" class="menu-item" >
+            <i class="fas fa-plus-circle" style="width: 25px;"></i> <span>New Parcel</span>
+        </a>
+        <a href="/parcels" class="menu-item" >
+            <i class="fas fa-box" style="width: 25px;"></i> <span>All Parcels</span>
+        </a>
+        <a href="/merchants" class="menu-item" >
+            <i class="fas fa-store" style="width: 25px;"></i> <span>Merchants</span>
+        </a>
+        <a href="/townships" class="menu-item" >
+            <i class="fas fa-map-marker-alt" style="width: 25px;"></i> <span>Townships</span>
+        </a>
+    </div>
+
+</nav>
+</html>
