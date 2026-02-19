@@ -33,6 +33,7 @@ public class TownshipServiceImpl implements TownshipService {
     @Override
     @Transactional
     public Township createTownship(Township township) {
+        township.setTenantId("dev_default");// I will change it to real tenantId later
         // Validate duplicates
         if (townshipRepository.existsByNameAndCity(township.getName(), township.getCity())) {
             throw new RuntimeException("Township already exists in this city");

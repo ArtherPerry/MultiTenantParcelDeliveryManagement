@@ -1,0 +1,114 @@
+:root {
+    --primary: #667eea;
+    --text-dark: #2d3748;
+    --text-light: #718096;
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --glass-border: 1px solid rgba(255, 255, 255, 0.5);
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+/* --- Layout Utils --- */
+.page-header {
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;
+}
+.text-muted { color: var(--text-light); font-size: 0.9rem; }
+.fw-bold { font-weight: 600; }
+
+/* --- Table Styling --- */
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 15px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: var(--glass-border);
+    box-shadow: var(--shadow);
+}
+
+.merchant-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.merchant-table th {
+    text-align: left;
+    padding: 15px 20px;
+    color: var(--text-light);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.merchant-table td {
+    padding: 15px 20px;
+    color: var(--text-dark);
+    font-size: 0.95rem;
+    border-bottom: 1px solid rgba(0,0,0,0.03);
+}
+
+.merchant-table tr:last-child td { border-bottom: none; }
+.merchant-table tr:hover { background: rgba(255,255,255,0.5); }
+
+/* --- Badges & Buttons --- */
+.badge-code {
+    background: #e2e8f0; color: #4a5568;
+    padding: 4px 8px; border-radius: 6px; font-size: 0.8rem; font-weight: 600;
+}
+.badge-active { color: #38a169; background: #c6f6d5; padding: 4px 8px; border-radius: 20px; font-size: 0.8rem; }
+.badge-inactive { color: #e53e3e; background: #fed7d7; padding: 4px 8px; border-radius: 20px; font-size: 0.8rem; }
+
+.btn { padding: 10px 20px; border-radius: 8px; border: none; cursor: pointer; font-weight: 500; transition: 0.2s; }
+.btn-primary { background: var(--primary); color: white; }
+.btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+.btn-secondary { background: #cbd5e0; color: #4a5568; margin-right: 10px; }
+.btn-icon { background: none; border: none; cursor: pointer; color: var(--text-light); font-size: 1rem; }
+.btn-icon:hover { color: var(--primary); }
+.btn-icon.delete:hover { color: #e53e3e; }
+
+/* --- Modal Styling --- */
+.modal-overlay {
+    display: none; /* Hidden by default */
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.4); /* Dimmed background */
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    justify-content: center; align-items: center;
+}
+
+.modal-content {
+    background: white;
+    width: 90%; max-width: 500px;
+    border-radius: 16px;
+    padding: 0;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.modal-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid #edf2f7;
+    display: flex; justify-content: space-between; align-items: center;
+}
+
+.close-btn { font-size: 1.5rem; cursor: pointer; color: #a0aec0; }
+.close-btn:hover { color: #4a5568; }
+
+.modal-body { padding: 24px; }
+.modal-footer { padding: 20px 24px; background: #f7fafc; border-bottom-left-radius: 16px; border-bottom-right-radius: 16px; display: flex; justify-content: flex-end; }
+
+/* Form Elements */
+.form-group { margin-bottom: 15px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+.form-control {
+    width: 100%; padding: 10px 12px;
+    border: 1px solid #e2e8f0; border-radius: 8px;
+    outline: none; transition: 0.2s;
+    font-family: inherit;
+}
+.form-control:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1); }
+label { display: block; margin-bottom: 6px; font-size: 0.9rem; font-weight: 500; color: #4a5568; }

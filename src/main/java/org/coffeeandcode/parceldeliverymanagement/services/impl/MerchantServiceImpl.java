@@ -19,6 +19,7 @@ public class MerchantServiceImpl implements MerchantService {
     @Override
     @Transactional
     public Merchant registerMerchant(Merchant merchant) {
+        merchant.setTenantId("dev_default");
         // 1. Auto-generate a unique Merchant Code if not present
         if (merchant.getMerchantCode() == null || merchant.getMerchantCode().isEmpty()) {
             // Logic: MER- + random 6 chars (You can make this smarter later)
@@ -30,7 +31,6 @@ public class MerchantServiceImpl implements MerchantService {
         if (merchant.getEmail() != null && merchantRepository.findByEmail(merchant.getEmail()).isPresent()) {
             throw new RuntimeException("Merchant with this email already exists");
         }
-
         return merchantRepository.save(merchant);
     }
 

@@ -1,64 +1,126 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org"
-      th:replace="~{layouts/admin_layout :: layout(~{::content})}">
+      th:replace="~{layouts/admin_layout :: layout(~{::content}, ~{::links})}">
 
-<div th:fragment="content" class="glass" style="padding: 30px; flex: 1;">
+<th:block th:fragment="links">
+    <link rel="stylesheet" th:href="@{/css/merchants.css}">
+    <script defer th:src="@{/js/merchants.js}"></script>
+</th:block>
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2 style="margin:0;">Merchants</h2>
-        <button type="button" class="btn btn-glass" data-bs-toggle="modal" data-bs-target="#addMerchantModal">
-            <i class="fas fa-user-plus"></i> New Merchant
+<div th:fragment="content">
+
+    <div class="page-header">
+        <div>
+            <h2>Merchant Management</h2>
+            <p class="text-muted">View and manage your registered shops</p>
+        </div>
+        <button onclick="openModal()" class="btn btn-primary">
+            <i class="fas fa-plus"></i> New Merchant
         </button>
     </div>
 
-    <table class="glass-table">
-        <thead>
-        <tr>
-            <th>Code</th>
-            <th>Shop Name</th>
-            <th>Phone</th>
-            <th>Address</th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr th:each="m : ${merchants}">
-            <td><span class="badge bg-white text-primary bg-opacity-75" th:text="${m.merchantCode}">MER-001</span></td>
-            <td style="font-weight: bold;" th:text="${m.name}">Shop</td>
-            <td th:text="${m.primaryPhone}">09...</td>
-            <td th:text="${#strings.abbreviate(m.address, 25)}">Addr...</td>
-        </tr>
-        </tbody>
-    </table>
+    <div class="table-container glass-panel">
+        <table class="merchant-table">
+            <thead>
+            <tr>
+                <th>Code</th>
+                <th>Shop Name</th>
+                <th>Phone</th>
+                <th>Address</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="m : ${merchants}">
+                <td><span class="badge-code" th:text="${m.merchantCode}">M-001</span></td>
+                <td class="fw-bold" th:text="${m.name}">Coffee Shop</td>
+                <td th:text="${m.primaryPhone}">0912345678</td>
+                <td th:text="${#strings.abbreviate(m.address, 30)}">Yangon...</td>
+                <td>
+                    <span class="badge-active" th:if="${m.active}">Active</span>
+                    <span class="badge-inactive" th:unless="${m.active}">Inactive</span>
+                </td>
+                <td>
+                    <button class="btn-icon"><i class="fas fa-edit"></i></button>
+                    <button class="btn-icon delete"><i class="fas fa-trash"></i></button>
+                </td>
+            </tr>
 
-    <div class="modal fade" id="addMerchantModal" tabindex="-1">
-        <div class="modal-dialog">
-            <div class="modal-content glass" style="border: 1px solid white;">
-                <div class="modal-header border-0">
-                    <h5 class="modal-title">New Merchant</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-                <form action="#" th:action="@{/merchants}" th:object="${newMerchant}" method="post">
-                    <div class="modal-body">
-                        <div class="mb-3">
-                            <label>Name</label>
-                            <input type="text" class="form-control bg-white bg-opacity-50 border-0" th:field="*{name}" required>
-                        </div>
-                        <div class="mb-3">
-                            <label>Phone</label>
-                            <input type="text" class="form-control bg-white bg-opacity-50 border-0" th:field="*{primaryPhone}" required>
-                        </div>
-                        <div class="mb-3">
-                            <label>Email</label>
-                            <input type="email" class="form-control bg-white bg-opacity-50 border-0" th:field="*{email}">
-                        </div>
-                    </div>
-                    <div class="modal-footer border-0">
-                        <button type="submit" class="btn btn-primary">Register</button>
-                    </div>
-                </form>
-            </div>
-        </div>
+            <tr th:if="${#lists.isEmpty(merchants)}">
+                <td colspan="6" style="text-align: center; padding: 30px;">
+                    No merchants found.
+                </td>
+            </tr>
+            </tbody>
+        </table>
     </div>
 
+    <div id="merchantModal" class="modal-overlay">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h3>Register Merchant</h3>
+                <span class="close-btn" onclick="closeModal()">&times;</span>
+            </div>
+
+            <form th:action="@{/merchants/create}" method="post">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>Shop Name</label>
+                        <input type="text" name="name" class="form-control" required placeholder="e.g. City Mart">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Merchant Code</label>
+                            <input type="text" name="merchantCode" class="form-control" required placeholder="e.g. M-001">
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="text" name="primaryPhone" class="form-control" required placeholder="09...">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Address</label>
+                        <textarea name="address" class="form-control" rows="3" placeholder="Shop Address..."></textarea>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Merchant</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script>
+        // Get the modal element
+        const modal = document.getElementById("merchantModal");
+
+        // Function to open the modal
+        function openModal() {
+            modal.style.display = "flex";
+        }
+
+        // Function to close the modal
+        function closeModal() {
+            modal.style.display = "none";
+        }
+
+        // Close the modal if the user clicks outside of the modal content
+        window.onclick = function(event) {
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        // Optional: Close on Escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === "Escape" && modal.style.display === "flex") {
+                closeModal();
+            }
+        });
+    </script>
 </div>
 </html>

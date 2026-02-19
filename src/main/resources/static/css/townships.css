@@ -1,0 +1,206 @@
+/* =========================================
+   TOWNSHIPS SPECIFIC STYLES
+   ========================================= */
+
+/* Fallback variable declarations (Safety) */
+:root {
+    --text-secondary: #567bb3;
+    --glass-border: rgba(255, 255, 255, 0.5);
+    --text-main: #2b4c7e;
+}
+
+/* --- Glass Table --- */
+.township-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 10px;
+    margin-top: 20px;
+}
+
+.township-table thead th {
+    text-align: left;
+    padding: 15px 20px;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 2px solid rgba(255,255,255,0.3);
+}
+
+.township-table tbody tr {
+    background: rgba(255, 255, 255, 0.4);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+    transition: all 0.2s ease;
+    backdrop-filter: blur(5px);
+}
+
+.township-table tbody tr:hover {
+    transform: scale(1.01);
+    background: rgba(255, 255, 255, 0.65);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.05);
+    cursor: default;
+}
+
+.township-table td {
+    padding: 20px;
+    vertical-align: middle;
+    color: var(--text-main);
+    border: none;
+}
+
+.township-table td:first-child { border-radius: 15px 0 0 15px; }
+.township-table td:last-child { border-radius: 0 15px 15px 0; }
+
+/* --- Status Badges --- */
+.status-badge {
+    padding: 6px 12px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: inline-block;
+}
+
+.status-active {
+    background: rgba(40, 199, 111, 0.15);
+    color: #28c76f;
+    border: 1px solid rgba(40, 199, 111, 0.2);
+}
+
+.status-inactive {
+    background: rgba(234, 84, 85, 0.15);
+    color: #ea5455;
+    border: 1px solid rgba(234, 84, 85, 0.2);
+}
+
+/* =========================================
+   MODAL & FORM STYLES
+   ========================================= */
+
+/* Modal Content Box */
+.modal-content {
+    background: rgba(255, 255, 255, 0.95); /* High opacity for readability */
+    backdrop-filter: blur(20px);
+    padding: 40px; /* Generous padding */
+    border-radius: 20px;
+    width: 100%;
+    max-width: 500px; /* Reasonable width */
+    box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    position: relative; /* For absolute positioning if needed */
+}
+
+/* Header Layout */
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.modal-title {
+    margin: 0;
+    color: var(--text-main);
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+/* Close Icon Button */
+.btn-close-icon {
+    background: transparent;
+    border: none;
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: transform 0.2s, color 0.2s;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-close-icon:hover {
+    color: #ea5455;
+    transform: rotate(90deg);
+}
+
+/* Input Fields */
+.form-group {
+    margin-bottom: 25px; /* Spacing between inputs */
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.glass-input {
+    width: 100%;
+    padding: 14px 16px; /* Comfortable touch target */
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(168, 168, 168, 0.3);
+    border-radius: 12px;
+    color: var(--text-main);
+    font-size: 1rem;
+    font-family: inherit;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.glass-input:focus {
+    background: #fff;
+    border-color: var(--text-secondary);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+/* Footer Buttons */
+.modal-footer {
+    display: flex;
+    justify-content: flex-end; /* Align buttons to the right */
+    gap: 15px; /* Space between buttons */
+    margin-top: 40px;
+}
+
+.btn-secondary {
+    background: rgba(0, 0, 0, 0.05);
+    color: var(--text-secondary);
+    border: 1px solid transparent;
+}
+
+.btn-secondary:hover {
+    background: rgba(0, 0, 0, 0.1);
+    color: var(--text-main);
+}
+
+/* The background overlay (Hidden by default) */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.4); /* Dimmed background */
+    backdrop-filter: blur(4px);
+    z-index: 2000;
+
+    /* Flexbox centers the modal content */
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+/* The Class JS adds to make it visible */
+.modal-overlay.show {
+    display: flex !important;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
