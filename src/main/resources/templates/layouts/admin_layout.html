@@ -1,43 +1,78 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" th:fragment="layout(content, customCss)">
+<html xmlns:th="http://www.thymeleaf.org" th:fragment="layouts(main)">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sky Glass Delivery</title>
 
+    <!-- Font Awesome -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 
+    <!-- Main Styles -->
     <link href="../../static/css/styles.css" th:href="@{/css/styles.css}" rel="stylesheet">
+    <link rel="stylesheet" href="../../static/css/merchants.css" th:href="@{/css/merchants.css}">
+
 </head>
-<body>
+<body th:fragment="adminLayout">
+<!-- Animated Background Blobs -->
 <div class="blob blob-1"></div>
 <div class="blob blob-2"></div>
 
+<!-- Sidebar Fragment -->
 <div th:replace="~{fragments/sidebar :: sidebar}"></div>
 
+<!-- Mobile Sidebar Overlay -->
 <div id="sidebarOverlay" class="sidebar-overlay"></div>
 
+<!-- Main Content Area -->
 <main class="main-content">
+    <!-- Header Fragment -->
     <div th:replace="~{fragments/header :: header}"></div>
 
-    <div th:insert="${content}" class="content-wrapper"></div>
+    <!-- Dynamic Content Container (Bento Box Grid Goes Here) -->
+    <div class="content-wrapper">
+        <div th:replace="~{fragments/main ::show(${main})}"></div>
+    </div>
 
+    <!-- Footer Fragment -->
     <div th:replace="~{fragments/footer :: footer}"></div>
 </main>
 
-<script>
+<!-- Sidebar Toggle Script -->
+<script th:inline="javascript">
     document.addEventListener('DOMContentLoaded', () => {
         const toggleBtn = document.getElementById('sidebarToggle');
         const sidebar = document.querySelector('.sidebar-container');
         const overlay = document.getElementById('sidebarOverlay');
 
         function toggleMenu() {
-            sidebar.classList.toggle('active');
-            overlay.classList.toggle('active');
+            if (sidebar && overlay) {
+                sidebar.classList.toggle('active');
+                overlay.classList.toggle('active');
+
+                // Prevent body scroll when sidebar is open on mobile
+                if (sidebar.classList.contains('active')) {
+                    document.body.style.overflow = 'hidden';
+                } else {
+                    document.body.style.overflow = '';
+                }
+            }
         }
 
-        if(toggleBtn) toggleBtn.addEventListener('click', toggleMenu);
-        if(overlay) overlay.addEventListener('click', toggleMenu);
+        if (toggleBtn) {
+            toggleBtn.addEventListener('click', toggleMenu);
+        }
+
+        if (overlay) {
+            overlay.addEventListener('click', toggleMenu);
+        }
+
+        // Close sidebar on ESC key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && sidebar && sidebar.classList.contains('active')) {
+                toggleMenu();
+            }
+        });
     });
 </script>
 </body>
